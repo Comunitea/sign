@@ -52,6 +52,16 @@ export default class SignOcaPdfCommon extends Component {
                 "endOfContent"
             ).length;
         if (nbPages > 0 && nbLayers > 0) {
+            const iframeWin = this.iframe.el.contentWindow;
+            const pdfViewer = iframeWin.PDFViewerApplication.pdfViewer;
+            let pageIndex = 0;
+            let pageView = null;
+            $.each(this.info.items, (key) => {
+                pageIndex = this.info.items[key].page - 1;
+                pageView = pdfViewer._pages[pageIndex];
+                pdfViewer.renderingQueue.renderView(pageView);
+            });
+
             this.postIframeFields();
             this.reviewFields();
         } else {

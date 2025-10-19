@@ -13,7 +13,20 @@ const signatureSignOca = {
             .filter((i) => i.tabindex > item.tabindex)
             .sort((a, b) => a.tabindex - b.tabindex);
         if (next_items.length > 0) {
-            parent.items[next_items[0].id].dispatchEvent(new Event("focus_signature"));
+            const nextElement = parent.items[next_items[0].id];
+            if (nextElement) {
+                nextElement.dispatchEvent(new Event("focus_signature"));
+            } else {
+                console.warn(`Element with id ${next_items[0].id} not found in parent.items`);
+                // Intentar encontrar el siguiente elemento disponible
+                for (let i = 0; i < next_items.length; i++) {
+                    const fallbackElement = parent.items[next_items[i].id];
+                    if (fallbackElement) {
+                        fallbackElement.dispatchEvent(new Event("focus_signature"));
+                        break;
+                    }
+                }
+            }
         }
     },
     generate: function (parent, item, signatureItem) {
